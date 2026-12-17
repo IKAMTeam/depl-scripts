@@ -764,9 +764,7 @@ function configure_tomcat_website_properties_permissions() {
     WEBSITE=$1
     PROPERTIES_PATH="$TOMCAT_PATH/$WEBSITE"
 
-    if [ ! -d "$PROPERTIES_PATH" ]; then
-        return 0
-    fi
+    mkdir -p "$PROPERTIES_PATH" || return 1
 
     chown -R "$(whoami):$TOMCAT_GROUP" "$PROPERTIES_PATH" || return 1
     chmod g+rwx,g+s,o-rwx "$PROPERTIES_PATH" || return 1
